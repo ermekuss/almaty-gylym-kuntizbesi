@@ -45,7 +45,7 @@ h1 span{display:block}h1 .li{font-weight:300}
 #ap fieldset{border:0;padding:0;margin:0}#ap legend{padding:0 0 7px;font-weight:600}#ap fieldset div{display:flex;flex-wrap:wrap;gap:6px}
 #ap button{min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-weight:600}
 #ap button[aria-pressed=true]{background:var(--ink);color:#fff}
-#terms{padding-top:clamp(14px,2vw,28px)}
+#terms{padding-top:clamp(14px,2vw,28px);position:relative;margin-top:-1px;background:#fff}#ap{position:relative;z-index:1}
 #near{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 26px;margin-top:38px}
 .lf{position:relative;display:flex;flex-direction:column}
 .sh{position:relative;background:#fff;border-radius:10px;text-align:center;padding-bottom:14px;box-shadow:0 1px 0 #b9cbe0,0 5px 0 -1px #f4f8fc,0 6px 0 -1px #b9cbe0,0 10px 0 -2px #f4f8fc,0 11px 0 -2px #b9cbe0,0 24px 34px -14px rgba(16,58,99,.4)}
