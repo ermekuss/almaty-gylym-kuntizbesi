@@ -140,5 +140,5 @@ footer{background:#143a63}footer svg{display:block;background:#fff;margin-bottom
 :root[data-cs] button[aria-pressed=true] *{color:var(--bk)!important}
 :root[data-cs] #grid td>*{border:1px solid var(--fg)}:root[data-cs] #grid .E:not(.D){background-color:transparent!important;color:var(--fg)!important;border:5px double var(--fg)}
 :root[data-cs] #grid .T{outline:3px solid var(--fg);outline-offset:2px}
-:root[data-cs] :is(.sr,.pk path){fill:var(--fg)!important;stroke:var(--bk)!important}:root[data-cs] .pk .ho{fill:none!important;stroke:var(--fg)!important}
+:root[data-cs] :is(.sr path,.pk path){fill:var(--fg)!important;stroke:var(--bk)!important}:root[data-cs] .pk .ho{fill:none!important;stroke:var(--fg)!important}
 :root[data-cs] .sh::before,:root[data-cs] .sh::after{display:none}:root[data-cs] .band{border-top:2px solid var(--fg)}
