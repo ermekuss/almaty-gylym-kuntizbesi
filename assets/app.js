@@ -14,7 +14,7 @@ const till=(d,y=1)=>{const a=P(d);return L=='kk'?`${y?a[0]+' ж. ':''}${a[2]} ${
 const left=n=>{if(!n)return t().today;if(n==1)return t().tmr;if(L=='kk')return n+' күн қалды';const a=n%10,b=n%100;return a==1&&b!=11?`остался ${n} день`:a>1&&a<5&&(b<12||b>14)?`осталось ${n} дня`:`осталось ${n} дней`};
 const sh=e=>e[L].sh||e[L].t,src=e=>L=='kk'&&e.uk||e.u,ext='target="_blank" rel="noopener"';
 const gcal=(e,dead)=>{const c=s=>s.replace(/-/g,''),q=new URLSearchParams({action:'TEMPLATE',text:(dead?t().k1+': ':'')+sh(e).replace(/\u2060/g,''),details:src(e),ctz:'Asia/Almaty'});
- if(!dead&&e.tm){const h=String(+e.tm.slice(0,2)+2).padStart(2,0);q.set('dates',c(e.s)+'T'+e.tm.replace(':','')+'00/'+c(e.s)+'T'+h+e.tm.slice(3)+'00')}
+ if(!dead&&e.tm&&!e.e){const h=String(+e.tm.slice(0,2)+2).padStart(2,0);q.set('dates',c(e.s)+'T'+e.tm.replace(':','')+'00/'+c(e.s)+'T'+h+e.tm.slice(3)+'00')}
  else{const a=dead?e.dl:e.s,b=dead?e.dl:end(e);q.set('dates',c(a)+'/'+c(iso(pd(b)+1)))}
  if(!dead)q.set('location',e[L].p);return 'https://calendar.google.com/calendar/render?'+q};
 const near=()=>{const a=EV.filter(e=>e.dl&&pd(e.dl)>=N).sort((x,y)=>x.dl<y.dl?-1:1).slice(0,4);
@@ -37,7 +37,7 @@ const RG='<svg class="rg" viewBox="0 0 230 130" preserveAspectRatio="none" aria-
 const card=e=>{const x=e[L],op=e.dl&&pd(e.dl)>=N,D=dm(e.s,e.e),dd=[[t().k2,esc(x.p)],...(e.lg.length?[[t().k4,cap(e.lg.map(l=>t().lg[l]).join(', '))]]:[]),[t().k5,x.f||t().nofee]];if(x.a)dd.push([t().k6,esc(x.a)]);
  return`<article class="ec ${e.di}" id="${e.id}" tabindex="-1"><div class="ar"><div class="dt">${D[0]}<small>${D[1]} ${e.s.slice(0,4)}${e.tm?', '+e.tm:''}</small></div>${RG}<svg class="hx" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l19 11v22L24 46 5 35V13z"/><g transform="translate(12 12)">${IC[e.di]}</g></svg></div><div class="bd"><div class="mt"><b>${t().di[e.di]}</b><span>${t().ty[e.ty]}</span><span>${t().fm[e.fm]}</span>${e.dl?`<span class="pl${op?' op':''}">${op?t().pt+till(e.dl,0):cap(t().cl)}</span>`:''}</div><h3>${esc(x.t)}</h3><p>${esc(x.o)}</p>${x.d?`<p>${esc(x.d)}</p>`:''}<dl>${dd.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${x.n?`<p class="nt">${esc(x.n)}</p>`:''}<div class="ac"><a class="bt" href="${esc(src(e))}" ${ext}>${t().srb}<span class="vh">: ${esc(sh(e))}</span></a><a href="${esc(gcal(e))}" ${ext}>${t().g1}</a>${op?`<a href="${esc(gcal(e,1))}" ${ext}>${t().g2}</a>`:''}</div></div></article>`};
 const list=say=>{const live=EV.filter(e=>pd(end(e))>=N).sort((a,b)=>a.s+(a.tm||'')<b.s+(b.tm||'')?-1:1),old=EV.filter(e=>pd(end(e))<N),d=$('f-dir').value,o=$('f-open').checked;
- $('ty').innerHTML=['','c','s','r','l'].map(k=>`<button data-ty="${k}" aria-pressed="${fT==k}">${k?t().tp[k]:t().all}<b>${live.filter(e=>!k||e.ty==k).length}</b></button>`).join('');
+ $('ty').innerHTML=['','c','s','k','r','l'].map(k=>`<button data-ty="${k}" aria-pressed="${fT==k}">${k?t().tp[k]:t().all}<b>${live.filter(e=>!k||e.ty==k).length}</b></button>`).join('');
  const a=live.filter(e=>(!fT||e.ty==fT)&&(!d||e.di==d)&&(!o||e.dl&&pd(e.dl)>=N));
  $('list').innerHTML=(a.map(card).join('')||`<p>${t().nf}</p>`)+(old.length?`<details><summary>${t().past} ${old.length}</summary>${old.map(card).join('')}</details>`:'');
  if(say)$('say').textContent=t().found+a.length};
